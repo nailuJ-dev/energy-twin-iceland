@@ -1,2 +1,2 @@
 # P0.6 PDF content/structure test only, not needed at runtime.
-pypdf==5.9.0
+pypdf==6.21.4

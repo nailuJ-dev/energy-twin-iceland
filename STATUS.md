@@ -2,6 +2,9 @@
 
 **Not released / not qualified.** The exact 269-file P0.8.2 tree was imported to GitHub in commit `1833849549258e7b633813d8bdd2720d833f3417`. Foundation CI succeeded. The existing dependency proposal workflow completed successfully (run `48136484786` on `660aa71ecd603c367b40c4d8a6846d4b51c295c9`); its artifact digest was independently verified. Candidate Cargo/npm and Linux x86_64 CPython 3.13 wheel locks are now provided for actual CI audit and testing, not represented as fully security/licence-approved. Rustfmt patch from this runner applied cleanly. No product features or scientific changes. Actual build, full E2E, vulnerability/licence review, SBOM, Docker and release gates still require evidence. See [CI artifact](https://github.com/nailuJ-dev/energy-twin-iceland/actions/runs/48136484786).
 
+
+CI run `48136485161` on the earlier import confirmed all 158 existing unit tests including PDF pass, and the isolated Python runtime contract passes. Native qualification was 8 PASS, 2 FAIL and 8 BLOCKED: rustfmt, Python vulnerability audit, and missing locks. `pip-audit` reported 103 advisory rows (including duplicates) for test-only pypdf 5.9.0. Pin raised to 6.21.4 with wheel SHA-256 from the official PyPI release page, pending fresh CI audit and regression tests.
+
 ---
 
 # P0.8.2 dependency evidence candidate — 2026-12-08
