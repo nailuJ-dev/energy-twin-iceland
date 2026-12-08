@@ -18,7 +18,8 @@ jobs:
           python -m venv "$RUNNER_TEMP/etw-venv"
           echo "$RUNNER_TEMP/etw-venv/bin" >> "$GITHUB_PATH"
       - name: Install exact candidate wheel graph (Linux x86_64, Python 3.13)
-        run: python -m pip --isolated install --require-hashes --only-binary=:all: -r services/qualification/requirements-linux-x86_64-py313.lock
+        run: |
+          python -m pip --isolated install --require-hashes --only-binary=:all: -r services/qualification/requirements-linux-x86_64-py313.lock
       - name: Install audit tooling separately from application environment
         run: |
           python -m venv "$RUNNER_TEMP/etw-audit-venv"
