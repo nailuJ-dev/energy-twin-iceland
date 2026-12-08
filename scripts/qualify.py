@@ -42,7 +42,7 @@ def suite():
         Gate('rust-clippy', (*CARGO, 'clippy', '--locked', *API, '--all-targets', '--', '-D', 'warnings'), CARGO, LOCKS[:1], timeout=900),
         Gate('rust-tests', (*CARGO, 'test', '--locked', *API, '--all-targets'), CARGO, LOCKS[:1], ('runtime-contract',), 900),
         Gate('rust-audit', (*CARGO, 'audit', '--file', LOCKS[0]), ('cargo', 'cargo-audit'), LOCKS[:1], timeout=300),
-        Gate('python-audit', ('pip-audit', '-r', 'services/solver/requirements.lock', '-r', 'services/reports/requirements-test.lock', '-r', 'services/qualification/requirements-test.lock'), ('pip-audit',), timeout=300),
+        Gate('python-audit', ('pip-audit', '--require-hashes', '-r', 'services/qualification/requirements-linux-x86_64-py313.lock'), ('pip-audit',), ('services/qualification/requirements-linux-x86_64-py313.lock',), timeout=300),
         Gate('npm-install', ('npm', 'ci', '--ignore-scripts', '--prefix', 'apps/web'), ('npm',), LOCKS[1:], timeout=600),
         Gate('npm-audit', ('npm', 'audit', '--prefix', 'apps/web', '--audit-level=high'), ('npm',), LOCKS[1:], timeout=300),
         Gate('web-build', ('npm', 'run', 'build', '--prefix', 'apps/web'), ('npm',), after=('npm-install',), timeout=300),

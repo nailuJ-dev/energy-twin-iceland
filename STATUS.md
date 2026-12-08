@@ -1,3 +1,9 @@
+# P0.8.3 qualification in progress — 2026-12-08
+
+**Not released / not qualified.** The exact 269-file P0.8.2 tree was imported to GitHub in commit `1833849549258e7b633813d8bdd2720d833f3417`. Foundation CI succeeded. The existing dependency proposal workflow completed successfully (run `48136484786` on `660aa71ecd603c367b40c4d8a6846d4b51c295c9`); its artifact digest was independently verified. Candidate Cargo/npm and Linux x86_64 CPython 3.13 wheel locks are now provided for actual CI audit and testing, not represented as fully security/licence-approved. Rustfmt patch from this runner applied cleanly. No product features or scientific changes. Actual build, full E2E, vulnerability/licence review, SBOM, Docker and release gates still require evidence. See [CI artifact](https://github.com/nailuJ-dev/energy-twin-iceland/actions/runs/48136484786).
+
+---
+
 # P0.8.2 dependency evidence candidate — 2026-12-08
 
 **Not qualified / not released.** Strict Python discovery, gate graph validation, target-specific candidate wheel-hash conversion, independent CI proposal steps and explicit Python consistency check. 157/158 local unit tests; 5/18 native gates pass, 3 fail, 10 blocked. No remote commits or actual locks. See docs/AUDIT_P082.md.

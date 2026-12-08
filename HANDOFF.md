@@ -1,3 +1,9 @@
+# P0.8.3 handoff — actual CI, scope frozen
+
+Use the GitHub main branch as source of truth. Run the existing application gate against the candidate locks committed from dependency proposal run 48136484786. Fix real failing steps, do not add features or invent more P0 subversions. Linux x86_64 Python 3.13 wheel lock is target-specific; other targets must get independently reviewed locks. No release until all mandatory gates and security/licence review are complete. P1.1 remains a draft pending P0 qualification and scientific approval.
+
+---
+
 # P0.8.2 handoff
 
 1. Import cumulative source into the intended repository; verify manifest and preserve existing work. No GitHub write made.
