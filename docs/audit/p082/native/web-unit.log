@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: rejects bad synthetic generator settings
+ok 1 - rejects bad synthetic generator settings
+  ---
+  duration_ms: 1.324438
+  type: 'test'
+  ...
+# Subtest: CSV limits enforce safe local import size
+ok 2 - CSV limits enforce safe local import size
+  ---
+  duration_ms: 0.412482
+  type: 'test'
+  ...
+# Subtest: chart points handle constant and varying values
+ok 3 - chart points handle constant and varying values
+  ---
+  duration_ms: 1.918013
+  type: 'test'
+  ...
+# Subtest: quality summary does not imply synthetic data are measured
+ok 4 - quality summary does not imply synthetic data are measured
+  ---
+  duration_ms: 0.336637
+  type: 'test'
+  ...
+# Subtest: strict UTF-8 decoder rejects malformed client files
+ok 5 - strict UTF-8 decoder rejects malformed client files
+  ---
+  duration_ms: 1.295905
+  type: 'test'
+  ...
+# Subtest: never display misleading savings for non-optimal dispatch
+ok 6 - never display misleading savings for non-optimal dispatch
+  ---
+  duration_ms: 1.097785
+  type: 'test'
+  ...
+# Subtest: preserves a zero cost-saving and rejects NaNs
+ok 7 - preserves a zero cost-saving and rejects NaNs
+  ---
+  duration_ms: 0.21216
+  type: 'test'
+  ...
+# Subtest: strict infeasible outputs are diagnostic, never an optimum
+ok 8 - strict infeasible outputs are diagnostic, never an optimum
+  ---
+  duration_ms: 0.400744
+  type: 'test'
+  ...
+# Subtest: P0.6 report links include study and run and all four formats
+ok 9 - P0.6 report links include study and run and all four formats
+  ---
+  duration_ms: 0.958436
+  type: 'test'
+  ...
+# Subtest: P0.6 identifiers are URL-component encoded and required
+ok 10 - P0.6 identifiers are URL-component encoded and required
+  ---
+  duration_ms: 0.453655
+  type: 'test'
+  ...
+# Subtest: strict paired costs only when both are proven feasible
+ok 11 - strict paired costs only when both are proven feasible
+  ---
+  duration_ms: 0.996643
+  type: 'test'
+  ...
+# Subtest: outage requires a real study source
+ok 12 - outage requires a real study source
+  ---
+  duration_ms: 1.354913
+  type: 'test'
+  ...
+# Subtest: invalid or unsafe numeric forms rejected
+ok 13 - invalid or unsafe numeric forms rejected
+  ---
+  duration_ms: 0.260993
+  type: 'test'
+  ...
+# Subtest: scenario charts align by UTC timestamp and do not impute missing points
+ok 14 - scenario charts align by UTC timestamp and do not impute missing points
+  ---
+  duration_ms: 0.514376
+  type: 'test'
+  ...
+# Subtest: added storage rejects free initial energy
+ok 15 - added storage rejects free initial energy
+  ---
+  duration_ms: 0.497861
+  type: 'test'
+  ...
+# Subtest: legacy preloaded storage is flagged before reporting
+ok 16 - legacy preloaded storage is flagged before reporting
+  ---
+  duration_ms: 0.182465
+  type: 'test'
+  ...
+# Subtest: draws deterministic chart coordinates
+ok 17 - draws deterministic chart coordinates
+  ---
+  duration_ms: 1.139519
+  type: 'test'
+  ...
+# Subtest: rejects negative or invalid scientific data
+ok 18 - rejects negative or invalid scientific data
+  ---
+  duration_ms: 0.259812
+  type: 'test'
+  ...
+# Subtest: formatting preserves units
+ok 19 - formatting preserves units
+  ---
+  duration_ms: 0.628768
+  type: 'test'
+  ...
+# Subtest: finiteNumber accepts valid physical inputs
+ok 20 - finiteNumber accepts valid physical inputs
+  ---
+  duration_ms: 0.717362
+  type: 'test'
+  ...
+# Subtest: finiteNumber rejects invalid values before request
+ok 21 - finiteNumber rejects invalid values before request
+  ---
+  duration_ms: 0.480835
+  type: 'test'
+  ...
+# Subtest: finiteNumber rejects whitespace and non-form values
+ok 22 - finiteNumber rejects whitespace and non-form values
+  ---
+  duration_ms: 0.59997
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 237.76722

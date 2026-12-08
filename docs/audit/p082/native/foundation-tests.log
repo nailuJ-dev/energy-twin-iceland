@@ -1,0 +1,34 @@
+test_direct_url_or_unexpected_requested_dependency_rejected (test_dependency_proposal.DependencyProposalTests.test_direct_url_or_unexpected_requested_dependency_rejected) ... ok
+test_duplicate_normalized_name_rejected (test_dependency_proposal.DependencyProposalTests.test_duplicate_normalized_name_rejected) ... ok
+test_hash_lock_sorted_includes_transitive (test_dependency_proposal.DependencyProposalTests.test_hash_lock_sorted_includes_transitive) ... ok
+test_missing_direct_or_wrong_version_rejected (test_dependency_proposal.DependencyProposalTests.test_missing_direct_or_wrong_version_rejected) ... ok
+test_missing_or_malformed_hash_rejected (test_dependency_proposal.DependencyProposalTests.test_missing_or_malformed_hash_rejected) ... ok
+test_requirements_injection_rejected (test_dependency_proposal.DependencyProposalTests.test_requirements_injection_rejected) ... ok
+test_untrusted_url_and_source_archive_rejected (test_dependency_proposal.DependencyProposalTests.test_untrusted_url_and_source_archive_rejected) ... ok
+test_adapter_drift_detected (test_foundation.FoundationTests.test_adapter_drift_detected) ... ok
+test_all_eight_skills_exist (test_foundation.FoundationTests.test_all_eight_skills_exist) ... ok
+test_bootstrap_is_inspection_only (test_foundation.FoundationTests.test_bootstrap_is_inspection_only) ... ok
+test_existing_foundation_is_valid (test_foundation.FoundationTests.test_existing_foundation_is_valid) ... ok
+test_release_gate_requires_lockfiles_and_does_not_fake_success (test_foundation.FoundationTests.test_release_gate_requires_lockfiles_and_does_not_fake_success) ... ok
+test_skill_frontmatter_breakage_fails (test_foundation.FoundationTests.test_skill_frontmatter_breakage_fails) ... ok
+test_stage3_is_labelled_as_partial_runtime (test_foundation.FoundationTests.test_stage3_is_labelled_as_partial_runtime) ... ok
+test_all_pass_and_empty_suite (test_qualification.QualificationTests.test_all_pass_and_empty_suite) ... ok: PASS
+ok
+test_empty_or_skipped_tests_fail (test_qualification.QualificationTests.test_empty_or_skipped_tests_fail) ... ok
+test_failure_does_not_hide_independent_result (test_qualification.QualificationTests.test_failure_does_not_hide_independent_result) ... bad: FAIL
+good: PASS
+child: BLOCKED
+ok
+test_invalid_gate_graph_rejected_before_execution (test_qualification.QualificationTests.test_invalid_gate_graph_rejected_before_execution) ... ok
+test_missing_tool_and_lock_never_count_as_pass (test_qualification.QualificationTests.test_missing_tool_and_lock_never_count_as_pass) ... missing: BLOCKED
+ok
+test_no_overwrite_of_evidence (test_qualification.QualificationTests.test_no_overwrite_of_evidence) ... ok
+test_node_gate_explicitly_discovers_test_files (test_qualification.QualificationTests.test_node_gate_explicitly_discovers_test_files) ... ok
+test_real_gate_graph_is_ordered_unique (test_qualification.QualificationTests.test_real_gate_graph_is_ordered_unique) ... ok
+test_timeout_is_failure (test_qualification.QualificationTests.test_timeout_is_failure) ... slow: FAIL
+ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 4.282s
+
+OK

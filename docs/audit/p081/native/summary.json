@@ -1,0 +1,264 @@
+{
+  "scope": "automated native application checks only; not release certification",
+  "complete": true,
+  "verdict": "NOT_PASSED",
+  "gates": {
+    "foundation-structure": {
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "scripts/check_foundation.py"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": [],
+      "seconds": 0.866
+    },
+    "foundation-tests": {
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/foundation",
+        "-v"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": [],
+      "seconds": 3.073
+    },
+    "sqlite-tests": {
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/integration",
+        "-v"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": [],
+      "seconds": 3.728
+    },
+    "science-tests": {
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "services/solver/tests",
+        "-v"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": [],
+      "seconds": 3.474
+    },
+    "report-tests": {
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "services/reports/tests",
+        "-v"
+      ],
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": [],
+      "seconds": 3.474
+    },
+    "web-unit": {
+      "command": [
+        "node",
+        "--test",
+        "apps/web/tests/dataset.test.js",
+        "apps/web/tests/encoding.test.js",
+        "apps/web/tests/optimization.test.js",
+        "apps/web/tests/report.test.js",
+        "apps/web/tests/scenario.test.js",
+        "apps/web/tests/simulation.test.js",
+        "apps/web/tests/validation.test.js"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "reasons": [],
+      "seconds": 0.217
+    },
+    "runtime-contract": {
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "scripts/check_runtime.py"
+      ],
+      "status": "FAIL",
+      "exit_code": 1,
+      "reasons": [],
+      "seconds": 0.716
+    },
+    "rust-format": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "services/api/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "status": "BLOCKED",
+      "exit_code": null,
+      "reasons": [
+        "missing tool: cargo"
+      ],
+      "seconds": 0.0
+    },
+    "rust-clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--manifest-path",
+        "services/api/Cargo.toml",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": "BLOCKED",
+      "exit_code": null,
+      "reasons": [
+        "missing tool: cargo",
+        "missing file: services/api/Cargo.lock"
+      ],
+      "seconds": 0.0
+    },
+    "rust-tests": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "services/api/Cargo.toml",
+        "--all-targets"
+      ],
+      "status": "BLOCKED",
+      "exit_code": null,
+      "reasons": [
+        "missing tool: cargo",
+        "missing file: services/api/Cargo.lock",
+        "prerequisite not passed: runtime-contract"
+      ],
+      "seconds": 0.0
+    },
+    "rust-audit": {
+      "command": [
+        "cargo",
+        "audit",
+        "--file",
+        "services/api/Cargo.lock"
+      ],
+      "status": "BLOCKED",
+      "exit_code": null,
+      "reasons": [
+        "missing tool: cargo",
+        "missing tool: cargo-audit",
+        "missing file: services/api/Cargo.lock"
+      ],
+      "seconds": 0.0
+    },
+    "python-audit": {
+      "command": [
+        "pip-audit",
+        "-r",
+        "services/solver/requirements.lock"
+      ],
+      "status": "BLOCKED",
+      "exit_code": null,
+      "reasons": [
+        "missing tool: pip-audit"
+      ],
+      "seconds": 0.0
+    },
+    "npm-install": {
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--prefix",
+        "apps/web"
+      ],
+      "status": "BLOCKED",
+      "exit_code": null,
+      "reasons": [
+        "missing file: apps/web/package-lock.json"
+      ],
+      "seconds": 0.0
+    },
+    "npm-audit": {
+      "command": [
+        "npm",
+        "audit",
+        "--prefix",
+        "apps/web",
+        "--audit-level=high"
+      ],
+      "status": "BLOCKED",
+      "exit_code": null,
+      "reasons": [
+        "missing file: apps/web/package-lock.json"
+      ],
+      "seconds": 0.0
+    },
+    "web-build": {
+      "command": [
+        "npm",
+        "run",
+        "build",
+        "--prefix",
+        "apps/web"
+      ],
+      "status": "BLOCKED",
+      "exit_code": null,
+      "reasons": [
+        "prerequisite not passed: npm-install"
+      ],
+      "seconds": 0.0
+    },
+    "rust-build": {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "services/api/Cargo.toml"
+      ],
+      "status": "BLOCKED",
+      "exit_code": null,
+      "reasons": [
+        "missing tool: cargo",
+        "missing file: services/api/Cargo.lock"
+      ],
+      "seconds": 0.0
+    },
+    "application-smoke": {
+      "command": [
+        "sh",
+        "scripts/smoke_application.sh"
+      ],
+      "status": "BLOCKED",
+      "exit_code": null,
+      "reasons": [
+        "prerequisite not passed: runtime-contract",
+        "prerequisite not passed: web-build",
+        "prerequisite not passed: rust-build"
+      ],
+      "seconds": 0.0
+    }
+  }
+}

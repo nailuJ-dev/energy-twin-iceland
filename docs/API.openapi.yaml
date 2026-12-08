@@ -1,0 +1,560 @@
+openapi: 3.1.0
+info:
+  title: EnergyTwin Iceland local API
+  version: 0.6.0
+  description: P0.1 study, P0.2 datasets, P0.3 heuristic thermal balance P0.4 HiGHS strict optimization and P0.5 single-perturbation scenario comparison and P0.6 offline consultant HTML/PDF/CSV/provenance reports. Local-only; no remote authentication or plant control.
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /health:
+    get:
+      operationId: health
+      responses: {'200': {description: Server process available}}
+  /ready:
+    get:
+      operationId: ready
+      responses: {'200': {description: SQLite responds, not scientific worker readiness}, '503': {description: SQLite unavailable}}
+  /api/v1/studies:
+    get:
+      operationId: listStudies
+      responses:
+        '200':
+          description: Local studies
+          content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Study'}}}}
+    post:
+      operationId: createStudy
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/NewStudy'}}}
+      responses:
+        '201': {description: Created, content: {application/json: {schema: {$ref: '#/components/schemas/Study'}}}}
+        '422': {description: Validation error}
+  /api/v1/studies/{study_id}:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: getStudy
+      responses:
+        '200': {description: Study detail, content: {application/json: {schema: {$ref: '#/components/schemas/StudyDetail'}}}}
+        '404': {description: Study not found}
+  /api/v1/studies/{study_id}/sources:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+    post:
+      operationId: addSource
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/NewSource'}}}
+      responses:
+        '201': {description: Source saved, content: {application/json: {schema: {$ref: '#/components/schemas/Source'}}}}
+        '404': {description: Study not found}
+        '422': {description: Invalid source or per-study limit exceeded}
+  /api/v1/studies/{study_id}/sources/{source_id}:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: source_id, in: path, required: true, schema: {type: string, format: uuid}}
+    delete:
+      operationId: deleteSource
+      responses:
+        '204': {description: Source deleted}
+        '404': {description: Source not found in study}
+  /api/v1/studies/{study_id}/storage:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+    put:
+      operationId: putStorage
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/NewStorage'}}}
+      responses:
+        '200': {description: Updated study detail, content: {application/json: {schema: {$ref: '#/components/schemas/StudyDetail'}}}}
+        '404': {description: Study not found}
+        '422': {description: Invalid limits}
+  /api/v1/studies/{study_id}/export:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: exportStudy
+      responses:
+        '200': {description: Study JSON configuration, content: {application/json: {schema: {$ref: '#/components/schemas/StudyDetail'}}}}
+        '404': {description: Study not found}
+  /api/v1/studies/{study_id}/datasets:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: listHourlyDatasets
+      summary: List hourly datasets for the selected study
+      responses:
+        '200':
+          description: Dataset metadata, excluding raw content
+          content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/HourlyDataset'}}}}
+        '404': {description: Study not found}
+  /api/v1/studies/{study_id}/datasets/synthetic:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+    post:
+      operationId: generateHourlyDataset
+      summary: Generate an illustrative, deterministic hourly year
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/SyntheticRequest'}}}
+      responses:
+        '201': {description: Generated, content: {application/json: {schema: {$ref: '#/components/schemas/HourlyDataset'}}}}
+        '422': {description: Invalid seed, year or dataset limit}
+  /api/v1/studies/{study_id}/datasets/import:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+    post:
+      operationId: importHourlyDataset
+      summary: Validate and persist a UTF-8 CSV and derived UTC hourly series
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/ImportDatasetRequest'}}}
+      responses:
+        '201': {description: Imported, content: {application/json: {schema: {$ref: '#/components/schemas/HourlyDataset'}}}}
+        '413': {description: Request exceeds 2 MiB}
+        '422': {description: CSV, timestamp or numeric validation error}
+  /api/v1/studies/{study_id}/datasets/{dataset_id}:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: dataset_id, in: path, required: true, schema: {type: string, format: uuid}}
+    delete:
+      operationId: deleteHourlyDataset
+      summary: Permanently remove dataset, original CSV and all samples
+      responses:
+        '204': {description: Dataset deleted}
+        '404': {description: Dataset not found in this study}
+  /api/v1/studies/{study_id}/datasets/{dataset_id}/series:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: dataset_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: hourlySeriesPage
+      parameters:
+        - {name: offset, in: query, schema: {type: integer, minimum: 0, maximum: 9000, default: 0}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 744, default: 168}}
+      responses:
+        '200': {description: UTC hourly series page, content: {application/json: {schema: {$ref: '#/components/schemas/HourlySeriesPage'}}}}
+        '404': {description: Dataset not found in this study}
+        '422': {description: Invalid pagination bounds}
+  /api/v1/studies/{study_id}/datasets/{dataset_id}/overview:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: dataset_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: dailyOverview
+      responses:
+        '200': {description: UTC daily aggregates, including observed hour counts, content: {application/json: {schema: {$ref: '#/components/schemas/DailyOverview'}}}}
+        '404': {description: Dataset not found in this study}
+  /api/v1/studies/{study_id}/datasets/{dataset_id}/raw:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: dataset_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: downloadOriginalCsv
+      responses:
+        '200': {description: Original UTF-8 CSV, content: {text/csv: {schema: {type: string}}}}
+        '404': {description: Dataset not found in this study}
+  /api/v1/studies/{study_id}/simulations:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: listSimulationRuns
+      responses:
+        '200': {description: Completed study-scoped runs}
+    post:
+      operationId: executeThermalSimulation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [dataset_id, max_hours]
+              properties:
+                dataset_id: {type: string, format: uuid}
+                max_hours: {type: integer, enum: [24, 168, 8784]}
+                use_storage: {type: boolean, default: true}
+                allow_flagged_data: {type: boolean, default: false}
+      responses:
+        '201': {description: New immutable reference run}
+        '200': {description: Existing idempotent run}
+        '422': {description: Invalid inputs or non-contiguous hourly profile}
+        '429': {description: Worker busy}
+        '503': {description: Worker unavailable}
+        '504': {description: Worker timed out}
+  /api/v1/studies/{study_id}/simulations/{run_id}:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: run_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: readSimulationRun
+      responses:
+        '200': {description: Immutable input and result snapshot}
+        '404': {description: Run absent from study}
+  /api/v1/studies/{study_id}/simulations/{run_id}/export:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: run_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: exportSimulationRun
+      responses:
+        '200': {description: Download JSON snapshot}
+        '404': {description: Run absent from study}
+  /api/v1/studies/{study_id}/optimizations:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: listOptimizationRuns
+      responses:
+        '200': {description: Up to 25 completed, study-scoped optimization metadata rows}
+        '404': {description: Study not found}
+    post:
+      operationId: executeEconomicOptimization
+      summary: Strict HiGHS dispatch; diagnostic separated from proven infeasible strict problem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/OptimizationRequest'}
+      responses:
+        '201': {description: Created optimization snapshot (strict optimal or proven infeasible diagnostic)}
+        '200': {description: Idempotent existing snapshot}
+        '404': {description: Dataset or study not found}
+        '422': {description: Invalid input, oversized model or uncertified numerical result}
+        '429': {description: Worker admission busy}
+        '503': {description: Python worker unavailable}
+        '504': {description: Worker deadline exceeded}
+  /api/v1/studies/{study_id}/optimizations/{run_id}:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: run_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: readOptimization
+      responses:
+        '200': {description: Immutable input, independent checked result, and full solver provenance}
+        '404': {description: Optimization run not found in study}
+  /api/v1/studies/{study_id}/optimizations/{run_id}/export:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: run_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: exportOptimization
+      responses:
+        '200': {description: Download machine-readable JSON snapshot}
+        '404': {description: Optimization run not found in study}
+  /api/v1/studies/{study_id}/scenarios:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: listScenarios
+      summary: List immutable paired scenario comparisons for this study
+      responses:
+        '200': {description: Study scenario run summaries}
+        '404': {description: Study missing}
+    post:
+      operationId: createScenario
+      summary: Strictly solve an unchanged reference and one declared scenario variant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ScenarioRequest'}
+      responses:
+        '201': {description: Persisted paired result with strict feasibility flags, diagnostics and input/output hashes}
+        '200': {description: Idempotent previously persisted paired result}
+        '404': {description: Study or dataset missing}
+        '422': {description: Bad scenario input, study-scoped source, invalid solver result or model-size cap}
+        '429': {description: Single-worker admission busy}
+        '503': {description: Python or scientific worker unavailable}
+        '504': {description: Worker deadline exceeded}
+  /api/v1/studies/{study_id}/scenarios/{run_id}:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: run_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: readScenario
+      responses:
+        '200': {description: Saved immutable inputs, full reference and full scenario results}
+        '404': {description: No comparison in the selected study}
+  /api/v1/studies/{study_id}/scenarios/{run_id}/export:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: run_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: exportScenario
+      responses:
+        '200': {description: Download immutable reference + variant inputs, output, hashes and solver provenance as JSON}
+        '404': {description: No comparison in the selected study}
+  /api/v1/studies/{study_id}/scenarios/{run_id}/report.html:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: run_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: previewConsultantHtmlReport
+      summary: Standalone, script-free printable report (CSP sandboxed)
+      responses:
+        '200':
+          description: Report derived from immutable P0.5 saved scenario snapshot
+          content: {text/html: {schema: {type: string, format: binary}}}
+        '404': {description: Scenario run does not exist in the specified study}
+        '413': {description: Frozen run snapshot exceeds renderer size limit}
+        '429': {description: Report renderer busy}
+        '503': {description: Report renderer unavailable or invalid source snapshot}
+        '504': {description: Report renderer exceeded deadline}
+  /api/v1/studies/{study_id}/scenarios/{run_id}/report.pdf:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: run_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: downloadConsultantPdfReport
+      summary: Offline A4 report attachment generated from frozen scenario run
+      responses:
+        '200':
+          description: Report derived from immutable P0.5 saved scenario snapshot
+          content: {application/pdf: {schema: {type: string, format: binary}}}
+        '404': {description: Scenario run does not exist in the specified study}
+        '413': {description: Frozen run snapshot exceeds renderer size limit}
+        '429': {description: Report renderer busy}
+        '503': {description: Report renderer unavailable or invalid source snapshot}
+        '504': {description: Report renderer exceeded deadline}
+  /api/v1/studies/{study_id}/scenarios/{run_id}/report.csv:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: run_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: downloadConsultantHourlyCsv
+      summary: Full hourly reference/variant evidence, including diagnostic flags
+      responses:
+        '200':
+          description: Report derived from immutable P0.5 saved scenario snapshot
+          content: {text/csv: {schema: {type: string, format: binary}}}
+        '404': {description: Scenario run does not exist in the specified study}
+        '413': {description: Frozen run snapshot exceeds renderer size limit}
+        '429': {description: Report renderer busy}
+        '503': {description: Report renderer unavailable or invalid source snapshot}
+        '504': {description: Report renderer exceeded deadline}
+  /api/v1/studies/{study_id}/scenarios/{run_id}/report-manifest.json:
+    parameters:
+      - {name: study_id, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: run_id, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: downloadConsultantManifest
+      summary: Renderer, payload, scientific engine and dataset hashes with limitations
+      responses:
+        '200':
+          description: Report derived from immutable P0.5 saved scenario snapshot
+          content: {application/json: {schema: {type: string, format: binary}}}
+        '404': {description: Scenario run does not exist in the specified study}
+        '413': {description: Frozen run snapshot exceeds renderer size limit}
+        '429': {description: Report renderer busy}
+        '503': {description: Report renderer unavailable or invalid source snapshot}
+        '504': {description: Report renderer exceeded deadline}
+components:
+  schemas:
+    ScenarioRequest:
+      type: object
+      additionalProperties: false
+      required: [dataset_id, max_hours, variant]
+      properties:
+        dataset_id: {type: string, format: uuid}
+        max_hours: {type: integer, enum: [24, 168, 8784]}
+        allow_flagged_data: {type: boolean, default: false}
+        baseline_use_storage: {type: boolean, default: true}
+        terminal_soc_policy: {type: string, enum: [free, at_least_initial], default: free}
+        variant:
+          oneOf:
+            - {$ref: '#/components/schemas/ColdSnapVariant'}
+            - {$ref: '#/components/schemas/DemandChangeVariant'}
+            - {$ref: '#/components/schemas/PartialOutageVariant'}
+            - {$ref: '#/components/schemas/AddStorageVariant'}
+    ColdSnapVariant:
+      type: object
+      additionalProperties: false
+      required: [kind, demand_multiplier]
+      properties:
+        kind: {const: cold_snap}
+        demand_multiplier: {type: number, exclusiveMinimum: 1, maximum: 3}
+        start_hour: {type: integer, minimum: 0}
+        duration_hours: {type: integer, minimum: 1}
+    DemandChangeVariant:
+      type: object
+      additionalProperties: false
+      required: [kind, demand_multiplier]
+      properties:
+        kind: {const: demand_change}
+        demand_multiplier: {type: number, minimum: 0.25, maximum: 2.5}
+    PartialOutageVariant:
+      type: object
+      additionalProperties: false
+      required: [kind, source_id, availability_fraction]
+      properties:
+        kind: {const: partial_outage}
+        source_id: {type: string, format: uuid}
+        availability_fraction: {type: number, minimum: 0, maximum: 1}
+        start_hour: {type: integer, minimum: 0}
+        duration_hours: {type: integer, minimum: 1}
+    AddStorageVariant:
+      type: object
+      additionalProperties: false
+      required: [kind, storage]
+      properties:
+        kind: {const: add_storage}
+        storage:
+          allOf:
+            - {$ref: '#/components/schemas/NewStorage'}
+            - type: object
+              properties:
+                initial_soc_mwhth: {const: 0}
+          description: Added storage must start empty to avoid unpriced initial energy.
+    OptimizationRequest:
+      type: object
+      additionalProperties: false
+      required: [dataset_id, max_hours]
+      properties:
+        dataset_id: {type: string, format: uuid}
+        max_hours: {type: integer, enum: [24, 168, 8784]}
+        use_storage: {type: boolean, default: true}
+        allow_flagged_data: {type: boolean, default: false}
+        terminal_soc_policy: {type: string, enum: [free, at_least_initial], default: free}
+    SyntheticRequest:
+      type: object
+      additionalProperties: false
+      required: [name, year, seed]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 120}
+        year: {type: integer, minimum: 2000, maximum: 2099}
+        seed: {type: integer, minimum: 0, maximum: 18446744073709551615}
+    ImportDatasetRequest:
+      type: object
+      additionalProperties: false
+      required: [name, filename, source_note, csv]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 120}
+        filename: {type: string, minLength: 5, maxLength: 120, pattern: '.*\.csv$'}
+        source_note: {type: string, maxLength: 300}
+        csv: {type: string, maxLength: 1600000, description: UTF-8 CSV; first line exactly timestamp,demand_mwth,production_mwth,temperature_c,price_per_mwhth}
+    HourlyDataset:
+      type: object
+      required: [id, study_id, name, kind, source_note, original_filename, sample_count, gap_hours, outlier_count, start_utc, end_utc, sha256, created_at]
+      properties:
+        id: {type: string, format: uuid}
+        study_id: {type: string, format: uuid}
+        name: {type: string}
+        kind: {type: string, enum: [synthetic, user_import_unverified]}
+        source_note: {type: string}
+        original_filename: {type: string}
+        year: {type: [integer, 'null']}
+        seed: {type: [string, 'null']}
+        generator_version: {type: [string, 'null']}
+        sample_count: {type: integer, minimum: 2, maximum: 9000}
+        gap_hours: {type: integer, minimum: 0}
+        outlier_count: {type: integer, minimum: 0}
+        start_utc: {type: string, format: date-time}
+        end_utc: {type: string, format: date-time}
+        sha256: {type: string, pattern: '^[0-9a-f]{64}$'}
+        created_at: {type: string, format: date-time}
+    HourlySample:
+      type: object
+      required: [timestamp_utc, demand_mwth, production_mwth, temperature_c, price_per_mwhth, flags]
+      properties:
+        timestamp_utc: {type: string, format: date-time}
+        demand_mwth: {type: number, minimum: 0}
+        production_mwth: {type: number, minimum: 0}
+        temperature_c: {type: number, minimum: -100, maximum: 80}
+        price_per_mwhth: {type: number, minimum: 0}
+        flags: {type: string}
+    HourlySeriesPage:
+      type: object
+      required: [dataset, offset, limit, samples]
+      properties:
+        dataset: {$ref: '#/components/schemas/HourlyDataset'}
+        offset: {type: integer}
+        limit: {type: integer}
+        samples: {type: array, items: {$ref: '#/components/schemas/HourlySample'}}
+    DailyOverview:
+      type: object
+      required: [dataset, days, resolution]
+      properties:
+        dataset: {$ref: '#/components/schemas/HourlyDataset'}
+        resolution: {type: string}
+        days:
+          type: array
+          items:
+            type: object
+            required: [day_utc, hours_observed, demand_avg_mwth, demand_max_mwth, production_avg_mwth, temperature_avg_c, price_avg_per_mwhth]
+            properties:
+              day_utc: {type: string, format: date}
+              hours_observed: {type: integer, minimum: 1, maximum: 24}
+              demand_avg_mwth: {type: number}
+              demand_max_mwth: {type: number}
+              production_avg_mwth: {type: number}
+              temperature_avg_c: {type: number}
+              price_avg_per_mwhth: {type: number}
+    NewStudy:
+      type: object
+      required: [name,currency,timezone]
+      additionalProperties: false
+      properties:
+        name: {type: string, minLength: 1, maxLength: 120}
+        currency: {type: string, pattern: '^[A-Z]{3}$'}
+        timezone: {type: string, description: IANA time zone}
+    Study:
+      allOf:
+        - {$ref: '#/components/schemas/NewStudy'}
+        - type: object
+          required: [id,created_at]
+          properties:
+            id: {type: string,format: uuid}
+            created_at: {type: string,format: date-time}
+    NewSource:
+      type: object
+      required: [name,kind,min_mwth,max_mwth,variable_cost_per_mwhth]
+      properties:
+        name: {type: string,minLength: 1,maxLength: 120}
+        kind: {type: string,enum: [geothermal,boiler,heat_pump,other]}
+        min_mwth: {type: number,minimum: 0}
+        max_mwth: {type: number,exclusiveMinimum: 0}
+        variable_cost_per_mwhth: {type: number,minimum: 0}
+    Source:
+      allOf:
+        - {$ref: '#/components/schemas/NewSource'}
+        - type: object
+          required: [id,study_id,created_at]
+          properties:
+            id: {type: string,format: uuid}
+            study_id: {type: string,format: uuid}
+            created_at: {type: string,format: date-time}
+    NewStorage:
+      type: object
+      required: [capacity_mwhth,charge_mwth,discharge_mwth,charge_efficiency,discharge_efficiency,initial_soc_mwhth]
+      properties:
+        capacity_mwhth: {type: number,exclusiveMinimum: 0}
+        charge_mwth: {type: number,exclusiveMinimum: 0}
+        discharge_mwth: {type: number,exclusiveMinimum: 0}
+        charge_efficiency: {type: number,minimum: 0.0001,maximum: 1}
+        discharge_efficiency: {type: number,minimum: 0.0001,maximum: 1}
+        initial_soc_mwhth: {type: number,minimum: 0}
+    StudyDetail:
+      type: object
+      required: [schema_version,study,sources,storage,installed_capacity_mwth,simulation_status,data_origin]
+      properties:
+        schema_version: {type: integer,enum: [1]}
+        study: {$ref: '#/components/schemas/Study'}
+        sources: {type: array,items: {$ref: '#/components/schemas/Source'}}
+        storage:
+          anyOf:
+            - type: object
+              properties:
+                study_id: {type: string}
+                capacity_mwhth: {type: number}
+                charge_mwth: {type: number}
+                discharge_mwth: {type: number}
+                charge_efficiency: {type: number}
+                discharge_efficiency: {type: number}
+                initial_soc_mwhth: {type: number}
+            - type: 'null'
+        installed_capacity_mwth: {type: number}
+        simulation_status: {type: string,enum: [heuristic_p03_available]}
+        data_origin: {type: string,enum: [user_configuration]}

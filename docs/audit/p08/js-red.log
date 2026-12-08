@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: finiteNumber accepts valid physical inputs
+ok 1 - finiteNumber accepts valid physical inputs
+  ---
+  duration_ms: 0.897332
+  type: 'test'
+  ...
+# Subtest: finiteNumber rejects invalid values before request
+ok 2 - finiteNumber rejects invalid values before request
+  ---
+  duration_ms: 0.404511
+  type: 'test'
+  ...
+# Subtest: finiteNumber rejects whitespace and non-form values
+not ok 3 - finiteNumber rejects whitespace and non-form values
+  ---
+  duration_ms: 0.716073
+  type: 'test'
+  location: '/mnt/data/p08-work/energy-twin-iceland/apps/web/tests/validation.test.js:15:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/p08-work/energy-twin-iceland/apps/web/tests/validation.test.js:16:58)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.138224

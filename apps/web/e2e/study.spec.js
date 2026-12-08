@@ -1,0 +1,22 @@
+import {test,expect} from '@playwright/test';
+test('P0.1 create persisted study, source, storage, and export',async({page})=>{
+  await page.goto('/');
+  const name=`E2E study ${Date.now()}`;
+  await page.getByLabel('Study name').fill(name);
+  await page.getByRole('button',{name:'Create study'}).click();
+  await expect(page.getByRole('heading',{name})).toBeVisible();
+  await page.getByLabel('Source name').fill('Plant A');
+  await page.getByLabel('Maximum (MWth)').fill('8');
+  await page.getByLabel(/Variable cost/).fill('75');
+  await page.getByRole('button',{name:'Add source'}).click();
+  await expect(page.getByRole('row',{name:/Plant A/})).toBeVisible();
+  await page.getByRole('button',{name:'Save storage'}).click();
+  await expect(page.getByRole('status').filter({hasText:'Storage configuration saved.'})).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading',{name})).toBeVisible();
+  await expect(page.getByText('8 MWth')).toBeVisible();
+  const downloadPromise=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Export configuration JSON'}).click();
+  const download=await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^energytwin-.*\.json$/);
+});

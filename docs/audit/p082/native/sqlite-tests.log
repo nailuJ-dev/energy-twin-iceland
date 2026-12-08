@@ -1,0 +1,53 @@
+test_backup_restores_datasets_and_samples (test_hourly_schema.HourlySchemaTests.test_backup_restores_datasets_and_samples) ... ok
+test_cascade_deletes_only_parent_study (test_hourly_schema.HourlySchemaTests.test_cascade_deletes_only_parent_study) ... ok
+test_disallows_cross_dataset_foreign_key (test_hourly_schema.HourlySchemaTests.test_disallows_cross_dataset_foreign_key) ... ok
+test_disallows_duplicate_hour (test_hourly_schema.HourlySchemaTests.test_disallows_duplicate_hour) ... ok
+test_disallows_invalid_numeric_ranges (test_hourly_schema.HourlySchemaTests.test_disallows_invalid_numeric_ranges) ... ok
+test_hourly_daily_query (test_hourly_schema.HourlySchemaTests.test_hourly_daily_query) ... ok
+test_preserves_raw_csv_and_data (test_hourly_schema.HourlySchemaTests.test_preserves_raw_csv_and_data) ... ok
+test_cross_study_query_denied_and_parent_cascade (test_optimization_schema.OptimizationSchemaTests.test_cross_study_query_denied_and_parent_cascade) ... ok
+test_idempotency_is_study_specific (test_optimization_schema.OptimizationSchemaTests.test_idempotency_is_study_specific) ... ok
+test_infeasible_never_stores_an_optimal_cost (test_optimization_schema.OptimizationSchemaTests.test_infeasible_never_stores_an_optimal_cost) ... ok
+test_no_unknown_parent_and_no_invalid_status (test_optimization_schema.OptimizationSchemaTests.test_no_unknown_parent_and_no_invalid_status) ... ok
+test_optimal_requires_cost_and_no_diagnostic (test_optimization_schema.OptimizationSchemaTests.test_optimal_requires_cost_and_no_diagnostic) ... ok
+test_snapshots_persist_after_database_reopen (test_optimization_schema.OptimizationSchemaTests.test_snapshots_persist_after_database_reopen) ... ok
+test_existing_destination_never_overwritten (test_p08_backup.RecoveryTests.test_existing_destination_never_overwritten) ... ok
+test_hash_deadline_fails (test_p08_backup.RecoveryTests.test_hash_deadline_fails) ... ok
+test_logical_recovery_detects_equal_count_changed_content (test_p08_backup.RecoveryTests.test_logical_recovery_detects_equal_count_changed_content) ... ok
+test_rejects_corrupt_source (test_p08_backup.RecoveryTests.test_rejects_corrupt_source) ... ok
+test_rejects_manifest_path_traversal (test_p08_backup.RecoveryTests.test_rejects_manifest_path_traversal) ... ok
+test_rejects_non_energytwin_database (test_p08_backup.RecoveryTests.test_rejects_non_energytwin_database) ... ok
+test_rejects_symlink_source (test_p08_backup.RecoveryTests.test_rejects_symlink_source) ... ok
+test_rejects_tables_with_incompatible_schema (test_p08_backup.RecoveryTests.test_rejects_tables_with_incompatible_schema) ... ok
+test_rejects_unexpected_wal (test_p08_backup.RecoveryTests.test_rejects_unexpected_wal) ... ok
+test_restore_refuses_tampering_and_cleans_partial (test_p08_backup.RecoveryTests.test_restore_refuses_tampering_and_cleans_partial) ... ok
+test_wal_snapshot_committed_only_and_reopen (test_p08_backup.RecoveryTests.test_wal_snapshot_committed_only_and_reopen) ... ok
+test_limits_and_allocation_rejection (test_p08_worker_limits.WorkerLimitsTests.test_limits_and_allocation_rejection) ... ok
+test_real_solver_under_bootstrap (test_p08_worker_limits.WorkerLimitsTests.test_real_solver_under_bootstrap) ... ok
+test_report_arguments_and_isolation (test_p08_worker_limits.WorkerLimitsTests.test_report_arguments_and_isolation) ... ok
+test_accept_infeasible_variant_without_savings (test_scenario_schema.ScenarioSchemaTests.test_accept_infeasible_variant_without_savings) ... ok
+test_cross_study_ids_and_unique_run (test_scenario_schema.ScenarioSchemaTests.test_cross_study_ids_and_unique_run) ... ok
+test_dataset_delete_does_not_erase_snapshot (test_scenario_schema.ScenarioSchemaTests.test_dataset_delete_does_not_erase_snapshot) ... ok
+test_fk_and_cascade (test_scenario_schema.ScenarioSchemaTests.test_fk_and_cascade) ... ok
+test_reject_infeasible_declared_compared (test_scenario_schema.ScenarioSchemaTests.test_reject_infeasible_declared_compared) ... ok
+test_reject_unjustified_cost_delta (test_scenario_schema.ScenarioSchemaTests.test_reject_unjustified_cost_delta) ... ok
+test_scenario_type_restricted (test_scenario_schema.ScenarioSchemaTests.test_scenario_type_restricted) ... ok
+test_valid_comparison_and_reopen (test_scenario_schema.ScenarioSchemaTests.test_valid_comparison_and_reopen) ... ok
+test_fk (test_simulation_schema.TestRunSchema.test_fk) ... ok
+test_invalid_status (test_simulation_schema.TestRunSchema.test_invalid_status) ... ok
+test_scoping (test_simulation_schema.TestRunSchema.test_scoping) ... ok
+test_snapshot_reopen (test_simulation_schema.TestRunSchema.test_snapshot_reopen) ... ok
+test_study_delete_cascades (test_simulation_schema.TestRunSchema.test_study_delete_cascades) ... ok
+test_unique_inputs (test_simulation_schema.TestRunSchema.test_unique_inputs) ... ok
+test_cascade_delete_study_equipment (test_sqlite_migration.DatabaseMigrationTests.test_cascade_delete_study_equipment) ... ok
+test_consistent_backup_restore_offline (test_sqlite_migration.DatabaseMigrationTests.test_consistent_backup_restore_offline) ... ok
+test_negative_capacity_rejected_by_sqlite (test_sqlite_migration.DatabaseMigrationTests.test_negative_capacity_rejected_by_sqlite) ... ok
+test_reverse_min_max_rejected_by_sqlite (test_sqlite_migration.DatabaseMigrationTests.test_reverse_min_max_rejected_by_sqlite) ... ok
+test_schema_persists_after_reopen (test_sqlite_migration.DatabaseMigrationTests.test_schema_persists_after_reopen) ... ok
+test_storage_efficiency_and_soc_checks (test_sqlite_migration.DatabaseMigrationTests.test_storage_efficiency_and_soc_checks) ... ok
+test_unknown_parent_rejected_by_foreign_key (test_sqlite_migration.DatabaseMigrationTests.test_unknown_parent_rejected_by_foreign_key) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 4.574s
+
+OK

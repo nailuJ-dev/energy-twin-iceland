@@ -1,0 +1,42 @@
+name: P0.5 scenario comparisons and prior layers
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  numerical-and-sqlite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6 pinned
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6 pinned
+        with: {python-version: '3.13'}
+      - run: python -m pip install -r services/solver/requirements.lock
+      - run: python -m unittest discover -s tests/foundation -v
+      - run: python -m unittest discover -s tests/integration -v
+      - run: python -m unittest discover -s services/solver/tests -v
+      - run: python scripts/check_foundation.py
+      - run: python scripts/sync_agent_guidance.py --check
+  rust-with-real-highs-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with: {python-version: '3.13'}
+      - run: python -m pip install -r services/solver/requirements.lock
+      - run: cargo fmt --manifest-path services/api/Cargo.toml --all -- --check
+      - run: cargo clippy --manifest-path services/api/Cargo.toml --all-targets -- -D warnings
+      - run: cargo test --manifest-path services/api/Cargo.toml --all-targets
+  frontend-unit-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0 pinned
+        with: {node-version: '24'}
+      - run: node --test apps/web/tests/*.test.js
+      - run: npm install --prefix apps/web --ignore-scripts --no-audit --no-fund
+      - run: npm run build --prefix apps/web

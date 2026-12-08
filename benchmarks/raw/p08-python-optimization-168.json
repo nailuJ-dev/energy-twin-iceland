@@ -1,0 +1,30 @@
+{
+  "scope": "in-process Python SciPy/HiGHS cost optimization only; excludes process launch/HTTP/DB/UI",
+  "timestamp_utc": "2026-12-06T17:43:12.457882+00:00",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "not reported",
+  "cpu_count": 5,
+  "hours": 168,
+  "sources": 2,
+  "storage": true,
+  "seed": "fixed deterministic 24h pattern, no RNG",
+  "input_sha256": "06cea38a67fb811779a6b5f78a76a52825f24a05821b3b57dec710122f786c6f",
+  "warmup": 1,
+  "repeats": 3,
+  "milliseconds": [
+    50.969,
+    51.572,
+    51.898
+  ],
+  "median_ms": 51.572,
+  "min_ms": 50.969,
+  "max_ms": 51.898,
+  "status": "optimal",
+  "method": "highs_milp",
+  "variable_cost": 6936.4912280701765,
+  "reference_cost": 14113.0,
+  "max_abs_balance_residual_mwhth": 9.769962616701378e-15
+}

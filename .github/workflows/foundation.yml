@@ -1,0 +1,33 @@
+name: Stage 2 - Engineering foundation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foundation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6 (verified 2026-11-17)
+        with:
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6 (verified 2026-11-17)
+        with:
+          python-version: '3.13'
+      - name: Canonical instructions check
+        run: python3 scripts/sync_agent_guidance.py --check
+      - name: Foundation verification (NOT an app build)
+        run: python3 scripts/check_foundation.py
+      - name: Foundation unit tests
+        run: python3 -m unittest discover -s tests/foundation -v

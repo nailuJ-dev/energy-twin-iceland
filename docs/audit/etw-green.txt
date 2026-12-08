@@ -1,0 +1,50 @@
+test_added_storage_cannot_import_free_initial_energy (test_hardening.Hardening.test_added_storage_cannot_import_free_initial_energy) ... ok
+test_diagnostic_unserved_cannot_exceed_demand (test_hardening.Hardening.test_diagnostic_unserved_cannot_exceed_demand) ... ok
+test_empty_storage_is_invalid (test_hardening.Hardening.test_empty_storage_is_invalid) ... ok
+test_explicit_null_optional_window_matches_omitted (test_hardening.Hardening.test_explicit_null_optional_window_matches_omitted) ... ok
+test_large_storage_cannot_mask_heat_balance_error (test_hardening.Hardening.test_large_storage_cannot_mask_heat_balance_error) ... ok
+test_non_object_source_is_invalid (test_hardening.Hardening.test_non_object_source_is_invalid) ... ok
+test_annual_lp_non_simultaneous_or_explicit_failure (test_optimise.OptimizerTests.test_annual_lp_non_simultaneous_or_explicit_failure) ... ok
+test_arbitrage_beats_heuristic (test_optimise.OptimizerTests.test_arbitrage_beats_heuristic) ... ok
+test_bad_inputs (test_optimise.OptimizerTests.test_bad_inputs) ... ok
+test_full_year_storage_lp (test_optimise.OptimizerTests.test_full_year_storage_lp) ... ok
+test_horizon_168_and_no_concurrent_storage_cycles (test_optimise.OptimizerTests.test_horizon_168_and_no_concurrent_storage_cycles) ... ok
+test_merit_order (test_optimise.OptimizerTests.test_merit_order) ... ok
+test_must_run_and_curtailment (test_optimise.OptimizerTests.test_must_run_and_curtailment) ... ok
+test_no_storage_no_fabricated_savings (test_optimise.OptimizerTests.test_no_storage_no_fabricated_savings) ... ok
+test_one_source_exact_cost (test_optimise.OptimizerTests.test_one_source_exact_cost) ... ok
+test_reorder_reproducibility (test_optimise.OptimizerTests.test_reorder_reproducibility) ... ok
+test_storage_efficiency_and_conservation (test_optimise.OptimizerTests.test_storage_efficiency_and_conservation) ... ok
+test_strict_infeasible_and_relaxation (test_optimise.OptimizerTests.test_strict_infeasible_and_relaxation) ... ok
+test_terminal_condition_changes_optimum (test_optimise.OptimizerTests.test_terminal_condition_changes_optimum) ... ok
+test_add_storage_reduces_variable_cost_without_capex_claims (test_scenarios.ScenarioTests.test_add_storage_reduces_variable_cost_without_capex_claims) ... ok
+test_add_storage_rejects_existing_baseline (test_scenarios.ScenarioTests.test_add_storage_rejects_existing_baseline) ... ok
+test_cold_snap_window_does_not_change_other_hours (test_scenarios.ScenarioTests.test_cold_snap_window_does_not_change_other_hours) ... ok
+test_demand_change_analytic (test_scenarios.ScenarioTests.test_demand_change_analytic) ... ok
+test_extra_variant_fields_rejected (test_scenarios.ScenarioTests.test_extra_variant_fields_rejected) ... ok
+test_infeasible_variant_never_claims_savings (test_scenarios.ScenarioTests.test_infeasible_variant_never_claims_savings) ... ok
+test_leap_year_horizon (test_scenarios.ScenarioTests.test_leap_year_horizon) ... ok
+test_nonzero_terminal_policy_without_storage_is_rejected (test_scenarios.ScenarioTests.test_nonzero_terminal_policy_without_storage_is_rejected) ... ok
+test_numeric_and_bool_injection_rejected (test_scenarios.ScenarioTests.test_numeric_and_bool_injection_rejected) ... ok
+test_original_input_unchanged (test_scenarios.ScenarioTests.test_original_input_unchanged) ... ok
+test_outage_must_run_minimum_is_scaled (test_scenarios.ScenarioTests.test_outage_must_run_minimum_is_scaled) ... ok
+test_outage_reduces_available_source_capacity_only_in_window (test_scenarios.ScenarioTests.test_outage_reduces_available_source_capacity_only_in_window) ... ok
+test_outage_source_validation (test_scenarios.ScenarioTests.test_outage_source_validation) ... ok
+test_strict_infeasibility_returns_no_cost_delta (test_scenarios.ScenarioTests.test_strict_infeasibility_returns_no_cost_delta) ... ok
+test_time_window_validation (test_scenarios.ScenarioTests.test_time_window_validation) ... ok
+test_bad_gap (test_thermal.ThermalTests.test_bad_gap) ... ok
+test_bad_nan (test_thermal.ThermalTests.test_bad_nan) ... ok
+test_bad_storage (test_thermal.ThermalTests.test_bad_storage) ... ok
+test_charge_discharge (test_thermal.ThermalTests.test_charge_discharge) ... ok
+test_efficiency (test_thermal.ThermalTests.test_efficiency) ... ok
+test_independent_balance (test_thermal.ThermalTests.test_independent_balance) ... ok
+test_infeasible (test_thermal.ThermalTests.test_infeasible) ... ok
+test_order (test_thermal.ThermalTests.test_order) ... ok
+test_single_source (test_thermal.ThermalTests.test_single_source) ... ok
+test_spill (test_thermal.ThermalTests.test_spill) ... ok
+test_year (test_thermal.ThermalTests.test_year) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 2.633s
+
+OK

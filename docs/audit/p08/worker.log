@@ -1,0 +1,8 @@
+test_limits_and_allocation_rejection (test_p08_worker_limits.WorkerLimitsTests.test_limits_and_allocation_rejection) ... ok
+test_real_solver_under_bootstrap (test_p08_worker_limits.WorkerLimitsTests.test_real_solver_under_bootstrap) ... ok
+test_report_arguments_and_isolation (test_p08_worker_limits.WorkerLimitsTests.test_report_arguments_and_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.266s
+
+OK

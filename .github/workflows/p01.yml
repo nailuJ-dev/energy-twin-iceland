@@ -1,0 +1,35 @@
+name: P0.1 targeted verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sqlite-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: {persist-credentials: false}
+      - run: python3 -m unittest discover -s tests/integration -v
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: {persist-credentials: false}
+      - run: rustc --version && cargo --version
+      - run: cargo fmt --manifest-path services/api/Cargo.toml --all -- --check
+      - run: cargo clippy --manifest-path services/api/Cargo.toml --all-targets -- -D warnings
+      - run: cargo test --manifest-path services/api/Cargo.toml --all-targets
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: {persist-credentials: false}
+      - run: node --version && npm --version
+      - run: npm install --prefix apps/web --ignore-scripts --no-fund
+      - run: npm run test:unit --prefix apps/web
+      - run: npm run build --prefix apps/web
+  # Browser E2E must be enabled as a required CI check after dependency locks
+  # and server start/fixture orchestration are qualified. It is not faked here.

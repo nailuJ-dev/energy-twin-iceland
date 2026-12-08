@@ -1,0 +1,36 @@
+# P0.8 Linux local-only packaging candidate. Requires reviewed lockfiles.
+FROM node:24-bookworm-slim AS web-build
+WORKDIR /src/apps/web
+COPY apps/web/package.json apps/web/package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY apps/web/ ./
+RUN npm run build
+
+FROM rust:1-bookworm AS rust-build
+WORKDIR /src/services/api
+COPY services/api/ ./
+RUN cargo build --locked --release
+
+FROM python:3.13-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    ENERGYTWIN_HOST=127.0.0.1 ENERGYTWIN_PORT=8080 \
+    ENERGYTWIN_DATA_DIR=/app/data ENERGYTWIN_STATIC_DIR=/app/static \
+    ENERGYTWIN_PYTHON=/usr/local/bin/python3 \
+    ENERGYTWIN_SOLVER_PATH=/app/solver/thermal.py \
+    ENERGYTWIN_OPTIMIZER_PATH=/app/solver/optimise.py \
+    ENERGYTWIN_SCENARIOS_PATH=/app/solver/scenarios.py \
+    ENERGYTWIN_REPORT_PATH=/app/reports/render.py
+WORKDIR /app
+RUN groupadd --gid 10001 etwin && useradd --uid 10001 --gid 10001 --no-create-home etwin \
+    && mkdir -p /app/data && chown etwin:etwin /app/data && chmod 700 /app/data
+COPY services/solver/requirements.lock /app/requirements.lock
+RUN python -m pip install --no-cache-dir -r /app/requirements.lock
+COPY --from=rust-build /src/services/api/target/release/energy-twin-api /app/energy-twin-api
+COPY --from=web-build /src/apps/web/dist /app/static
+COPY services/solver/thermal.py services/solver/optimise.py services/solver/scenarios.py /app/solver/
+COPY services/reports/render.py /app/reports/render.py
+COPY scripts/backup.py /app/scripts/backup.py
+COPY services/api/migrations/ /app/services/api/migrations/
+USER 10001:10001
+HEALTHCHECK --interval=30s --timeout=3s --start-period=15s CMD ["python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/ready', timeout=2).close()"]
+CMD ["/app/energy-twin-api"]

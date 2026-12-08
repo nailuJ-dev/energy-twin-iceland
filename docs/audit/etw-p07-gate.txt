@@ -1,0 +1,276 @@
+./scripts/check_p07.sh
+PASS: Stage 2 engineering foundation structure, skills and adapters verified.
+NOT EXECUTED: application build, E2E, solver, benchmarks, Docker, deployment, GitHub CI.
+test_adapter_drift_detected (test_foundation.FoundationTests.test_adapter_drift_detected) ... ok
+test_all_eight_skills_exist (test_foundation.FoundationTests.test_all_eight_skills_exist) ... ok
+test_bootstrap_is_inspection_only (test_foundation.FoundationTests.test_bootstrap_is_inspection_only) ... ok
+test_existing_foundation_is_valid (test_foundation.FoundationTests.test_existing_foundation_is_valid) ... ok
+test_release_gate_requires_lockfiles_and_does_not_fake_success (test_foundation.FoundationTests.test_release_gate_requires_lockfiles_and_does_not_fake_success) ... ok
+test_skill_frontmatter_breakage_fails (test_foundation.FoundationTests.test_skill_frontmatter_breakage_fails) ... ok
+test_stage3_is_labelled_as_partial_runtime (test_foundation.FoundationTests.test_stage3_is_labelled_as_partial_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.058s
+
+OK
+test_backup_restores_datasets_and_samples (test_hourly_schema.HourlySchemaTests.test_backup_restores_datasets_and_samples) ... ok
+test_cascade_deletes_only_parent_study (test_hourly_schema.HourlySchemaTests.test_cascade_deletes_only_parent_study) ... ok
+test_disallows_cross_dataset_foreign_key (test_hourly_schema.HourlySchemaTests.test_disallows_cross_dataset_foreign_key) ... ok
+test_disallows_duplicate_hour (test_hourly_schema.HourlySchemaTests.test_disallows_duplicate_hour) ... ok
+test_disallows_invalid_numeric_ranges (test_hourly_schema.HourlySchemaTests.test_disallows_invalid_numeric_ranges) ... ok
+test_hourly_daily_query (test_hourly_schema.HourlySchemaTests.test_hourly_daily_query) ... ok
+test_preserves_raw_csv_and_data (test_hourly_schema.HourlySchemaTests.test_preserves_raw_csv_and_data) ... ok
+test_cross_study_query_denied_and_parent_cascade (test_optimization_schema.OptimizationSchemaTests.test_cross_study_query_denied_and_parent_cascade) ... ok
+test_idempotency_is_study_specific (test_optimization_schema.OptimizationSchemaTests.test_idempotency_is_study_specific) ... ok
+test_infeasible_never_stores_an_optimal_cost (test_optimization_schema.OptimizationSchemaTests.test_infeasible_never_stores_an_optimal_cost) ... ok
+test_no_unknown_parent_and_no_invalid_status (test_optimization_schema.OptimizationSchemaTests.test_no_unknown_parent_and_no_invalid_status) ... ok
+test_optimal_requires_cost_and_no_diagnostic (test_optimization_schema.OptimizationSchemaTests.test_optimal_requires_cost_and_no_diagnostic) ... ok
+test_snapshots_persist_after_database_reopen (test_optimization_schema.OptimizationSchemaTests.test_snapshots_persist_after_database_reopen) ... ok
+test_accept_infeasible_variant_without_savings (test_scenario_schema.ScenarioSchemaTests.test_accept_infeasible_variant_without_savings) ... ok
+test_cross_study_ids_and_unique_run (test_scenario_schema.ScenarioSchemaTests.test_cross_study_ids_and_unique_run) ... ok
+test_dataset_delete_does_not_erase_snapshot (test_scenario_schema.ScenarioSchemaTests.test_dataset_delete_does_not_erase_snapshot) ... ok
+test_fk_and_cascade (test_scenario_schema.ScenarioSchemaTests.test_fk_and_cascade) ... ok
+test_reject_infeasible_declared_compared (test_scenario_schema.ScenarioSchemaTests.test_reject_infeasible_declared_compared) ... ok
+test_reject_unjustified_cost_delta (test_scenario_schema.ScenarioSchemaTests.test_reject_unjustified_cost_delta) ... ok
+test_scenario_type_restricted (test_scenario_schema.ScenarioSchemaTests.test_scenario_type_restricted) ... ok
+test_valid_comparison_and_reopen (test_scenario_schema.ScenarioSchemaTests.test_valid_comparison_and_reopen) ... ok
+test_fk (test_simulation_schema.TestRunSchema.test_fk) ... ok
+test_invalid_status (test_simulation_schema.TestRunSchema.test_invalid_status) ... ok
+test_scoping (test_simulation_schema.TestRunSchema.test_scoping) ... ok
+test_snapshot_reopen (test_simulation_schema.TestRunSchema.test_snapshot_reopen) ... ok
+test_study_delete_cascades (test_simulation_schema.TestRunSchema.test_study_delete_cascades) ... ok
+test_unique_inputs (test_simulation_schema.TestRunSchema.test_unique_inputs) ... ok
+test_cascade_delete_study_equipment (test_sqlite_migration.DatabaseMigrationTests.test_cascade_delete_study_equipment) ... ok
+test_consistent_backup_restore_offline (test_sqlite_migration.DatabaseMigrationTests.test_consistent_backup_restore_offline) ... ok
+test_negative_capacity_rejected_by_sqlite (test_sqlite_migration.DatabaseMigrationTests.test_negative_capacity_rejected_by_sqlite) ... ok
+test_reverse_min_max_rejected_by_sqlite (test_sqlite_migration.DatabaseMigrationTests.test_reverse_min_max_rejected_by_sqlite) ... ok
+test_schema_persists_after_reopen (test_sqlite_migration.DatabaseMigrationTests.test_schema_persists_after_reopen) ... ok
+test_storage_efficiency_and_soc_checks (test_sqlite_migration.DatabaseMigrationTests.test_storage_efficiency_and_soc_checks) ... ok
+test_unknown_parent_rejected_by_foreign_key (test_sqlite_migration.DatabaseMigrationTests.test_unknown_parent_rejected_by_foreign_key) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.832s
+
+OK
+test_added_storage_cannot_import_free_initial_energy (test_hardening.Hardening.test_added_storage_cannot_import_free_initial_energy) ... ok
+test_diagnostic_unserved_cannot_exceed_demand (test_hardening.Hardening.test_diagnostic_unserved_cannot_exceed_demand) ... ok
+test_empty_storage_is_invalid (test_hardening.Hardening.test_empty_storage_is_invalid) ... ok
+test_explicit_null_optional_window_matches_omitted (test_hardening.Hardening.test_explicit_null_optional_window_matches_omitted) ... ok
+test_large_storage_cannot_mask_heat_balance_error (test_hardening.Hardening.test_large_storage_cannot_mask_heat_balance_error) ... ok
+test_non_object_source_is_invalid (test_hardening.Hardening.test_non_object_source_is_invalid) ... ok
+test_annual_lp_non_simultaneous_or_explicit_failure (test_optimise.OptimizerTests.test_annual_lp_non_simultaneous_or_explicit_failure) ... ok
+test_arbitrage_beats_heuristic (test_optimise.OptimizerTests.test_arbitrage_beats_heuristic) ... ok
+test_bad_inputs (test_optimise.OptimizerTests.test_bad_inputs) ... ok
+test_full_year_storage_lp (test_optimise.OptimizerTests.test_full_year_storage_lp) ... ok
+test_horizon_168_and_no_concurrent_storage_cycles (test_optimise.OptimizerTests.test_horizon_168_and_no_concurrent_storage_cycles) ... ok
+test_merit_order (test_optimise.OptimizerTests.test_merit_order) ... ok
+test_must_run_and_curtailment (test_optimise.OptimizerTests.test_must_run_and_curtailment) ... ok
+test_no_storage_no_fabricated_savings (test_optimise.OptimizerTests.test_no_storage_no_fabricated_savings) ... ok
+test_one_source_exact_cost (test_optimise.OptimizerTests.test_one_source_exact_cost) ... ok
+test_reorder_reproducibility (test_optimise.OptimizerTests.test_reorder_reproducibility) ... ok
+test_storage_efficiency_and_conservation (test_optimise.OptimizerTests.test_storage_efficiency_and_conservation) ... ok
+test_strict_infeasible_and_relaxation (test_optimise.OptimizerTests.test_strict_infeasible_and_relaxation) ... ok
+test_terminal_condition_changes_optimum (test_optimise.OptimizerTests.test_terminal_condition_changes_optimum) ... ok
+test_add_storage_reduces_variable_cost_without_capex_claims (test_scenarios.ScenarioTests.test_add_storage_reduces_variable_cost_without_capex_claims) ... ok
+test_add_storage_rejects_existing_baseline (test_scenarios.ScenarioTests.test_add_storage_rejects_existing_baseline) ... ok
+test_cold_snap_window_does_not_change_other_hours (test_scenarios.ScenarioTests.test_cold_snap_window_does_not_change_other_hours) ... ok
+test_demand_change_analytic (test_scenarios.ScenarioTests.test_demand_change_analytic) ... ok
+test_extra_variant_fields_rejected (test_scenarios.ScenarioTests.test_extra_variant_fields_rejected) ... ok
+test_infeasible_variant_never_claims_savings (test_scenarios.ScenarioTests.test_infeasible_variant_never_claims_savings) ... ok
+test_leap_year_horizon (test_scenarios.ScenarioTests.test_leap_year_horizon) ... ok
+test_nonzero_terminal_policy_without_storage_is_rejected (test_scenarios.ScenarioTests.test_nonzero_terminal_policy_without_storage_is_rejected) ... ok
+test_numeric_and_bool_injection_rejected (test_scenarios.ScenarioTests.test_numeric_and_bool_injection_rejected) ... ok
+test_original_input_unchanged (test_scenarios.ScenarioTests.test_original_input_unchanged) ... ok
+test_outage_must_run_minimum_is_scaled (test_scenarios.ScenarioTests.test_outage_must_run_minimum_is_scaled) ... ok
+test_outage_reduces_available_source_capacity_only_in_window (test_scenarios.ScenarioTests.test_outage_reduces_available_source_capacity_only_in_window) ... ok
+test_outage_source_validation (test_scenarios.ScenarioTests.test_outage_source_validation) ... ok
+test_strict_infeasibility_returns_no_cost_delta (test_scenarios.ScenarioTests.test_strict_infeasibility_returns_no_cost_delta) ... ok
+test_time_window_validation (test_scenarios.ScenarioTests.test_time_window_validation) ... ok
+test_bad_gap (test_thermal.ThermalTests.test_bad_gap) ... ok
+test_bad_nan (test_thermal.ThermalTests.test_bad_nan) ... ok
+test_bad_storage (test_thermal.ThermalTests.test_bad_storage) ... ok
+test_charge_discharge (test_thermal.ThermalTests.test_charge_discharge) ... ok
+test_efficiency (test_thermal.ThermalTests.test_efficiency) ... ok
+test_independent_balance (test_thermal.ThermalTests.test_independent_balance) ... ok
+test_infeasible (test_thermal.ThermalTests.test_infeasible) ... ok
+test_order (test_thermal.ThermalTests.test_order) ... ok
+test_single_source (test_thermal.ThermalTests.test_single_source) ... ok
+test_spill (test_thermal.ThermalTests.test_spill) ... ok
+test_year (test_thermal.ThermalTests.test_year) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 3.307s
+
+OK
+TAP version 13
+# Subtest: rejects bad synthetic generator settings
+ok 1 - rejects bad synthetic generator settings
+  ---
+  duration_ms: 1.92373
+  type: 'test'
+  ...
+# Subtest: CSV limits enforce safe local import size
+ok 2 - CSV limits enforce safe local import size
+  ---
+  duration_ms: 0.408893
+  type: 'test'
+  ...
+# Subtest: chart points handle constant and varying values
+ok 3 - chart points handle constant and varying values
+  ---
+  duration_ms: 2.377377
+  type: 'test'
+  ...
+# Subtest: quality summary does not imply synthetic data are measured
+ok 4 - quality summary does not imply synthetic data are measured
+  ---
+  duration_ms: 0.877299
+  type: 'test'
+  ...
+# Subtest: strict UTF-8 decoder rejects malformed client files
+ok 5 - strict UTF-8 decoder rejects malformed client files
+  ---
+  duration_ms: 1.37692
+  type: 'test'
+  ...
+# Subtest: never display misleading savings for non-optimal dispatch
+ok 6 - never display misleading savings for non-optimal dispatch
+  ---
+  duration_ms: 0.898151
+  type: 'test'
+  ...
+# Subtest: preserves a zero cost-saving and rejects NaNs
+ok 7 - preserves a zero cost-saving and rejects NaNs
+  ---
+  duration_ms: 0.272103
+  type: 'test'
+  ...
+# Subtest: strict infeasible outputs are diagnostic, never an optimum
+ok 8 - strict infeasible outputs are diagnostic, never an optimum
+  ---
+  duration_ms: 0.261619
+  type: 'test'
+  ...
+# Subtest: P0.6 report links include study and run and all four formats
+ok 9 - P0.6 report links include study and run and all four formats
+  ---
+  duration_ms: 1.101833
+  type: 'test'
+  ...
+# Subtest: P0.6 identifiers are URL-component encoded and required
+ok 10 - P0.6 identifiers are URL-component encoded and required
+  ---
+  duration_ms: 0.611976
+  type: 'test'
+  ...
+# Subtest: strict paired costs only when both are proven feasible
+ok 11 - strict paired costs only when both are proven feasible
+  ---
+  duration_ms: 2.408702
+  type: 'test'
+  ...
+# Subtest: outage requires a real study source
+ok 12 - outage requires a real study source
+  ---
+  duration_ms: 1.512787
+  type: 'test'
+  ...
+# Subtest: invalid or unsafe numeric forms rejected
+ok 13 - invalid or unsafe numeric forms rejected
+  ---
+  duration_ms: 0.282721
+  type: 'test'
+  ...
+# Subtest: scenario charts align by UTC timestamp and do not impute missing points
+ok 14 - scenario charts align by UTC timestamp and do not impute missing points
+  ---
+  duration_ms: 0.368082
+  type: 'test'
+  ...
+# Subtest: added storage rejects free initial energy
+ok 15 - added storage rejects free initial energy
+  ---
+  duration_ms: 0.575673
+  type: 'test'
+  ...
+# Subtest: legacy preloaded storage is flagged before reporting
+ok 16 - legacy preloaded storage is flagged before reporting
+  ---
+  duration_ms: 0.198286
+  type: 'test'
+  ...
+# Subtest: draws deterministic chart coordinates
+ok 17 - draws deterministic chart coordinates
+  ---
+  duration_ms: 0.87831
+  type: 'test'
+  ...
+# Subtest: rejects negative or invalid scientific data
+ok 18 - rejects negative or invalid scientific data
+  ---
+  duration_ms: 0.266206
+  type: 'test'
+  ...
+# Subtest: formatting preserves units
+ok 19 - formatting preserves units
+  ---
+  duration_ms: 0.5112
+  type: 'test'
+  ...
+# Subtest: finiteNumber accepts valid physical inputs
+ok 20 - finiteNumber accepts valid physical inputs
+  ---
+  duration_ms: 0.665734
+  type: 'test'
+  ...
+# Subtest: finiteNumber rejects invalid values before request
+ok 21 - finiteNumber rejects invalid values before request
+  ---
+  duration_ms: 0.814929
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 246.065681
+test_cross_study_bundle_refused (test_reports.Reports.test_cross_study_bundle_refused) ... ok
+test_csv_full_hourly_evidence (test_reports.Reports.test_csv_full_hourly_evidence) ... ok
+test_feasible_label_and_no_invented_roi (test_reports.Reports.test_feasible_label_and_no_invented_roi) ... ok
+test_infeasible_no_cost_difference_and_diagnostic_only (test_reports.Reports.test_infeasible_no_cost_difference_and_diagnostic_only) ... ok
+test_invalid_numeric_hour_rejected (test_reports.Reports.test_invalid_numeric_hour_rejected) ... ok
+test_isolated_process_cli_formats_and_unknown_format (test_reports.Reports.test_isolated_process_cli_formats_and_unknown_format) ... ok
+test_manifest_hashes_stable_and_source_bound (test_reports.Reports.test_manifest_hashes_stable_and_source_bound) ... ok
+test_manifests_do_not_introduce_wall_clock (test_reports.Reports.test_manifests_do_not_introduce_wall_clock) ... ok
+test_never_report_infeasible_cost_even_if_injected (test_reports.Reports.test_never_report_infeasible_cost_even_if_injected) ... ok
+test_pdf_cli_requires_approved_runtime (test_reports.Reports.test_pdf_cli_requires_approved_runtime) ... ok
+test_pdf_is_deterministic_extractable_and_has_three_pages (test_reports.Reports.test_pdf_is_deterministic_extractable_and_has_three_pages) ... ERROR
+test_summary_cannot_disagree_with_hourly_cost (test_reports.Reports.test_summary_cannot_disagree_with_hourly_cost) ... ok
+test_timestamps_must_match (test_reports.Reports.test_timestamps_must_match) ... ok
+test_untrusted_names_and_user_notes_are_escaped (test_reports.Reports.test_untrusted_names_and_user_notes_are_escaped) ... ok
+
+======================================================================
+ERROR: test_pdf_is_deterministic_extractable_and_has_three_pages (test_reports.Reports.test_pdf_is_deterministic_extractable_and_has_three_pages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/audit-work/energy-twin-iceland/services/reports/tests/test_reports.py", line 93, in test_pdf_is_deterministic_extractable_and_has_three_pages
+    p1=render.render(b,'pdf');p2=render.render(b,'pdf')
+  File "/mnt/data/audit-work/energy-twin-iceland/services/reports/render.py", line 430, in render
+    if format_name=="pdf": return pdf_report(view)
+                                  ~~~~~~~~~~^^^^^^
+  File "/mnt/data/audit-work/energy-twin-iceland/services/reports/render.py", line 303, in pdf_report
+    require_reportlab()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/audit-work/energy-twin-iceland/services/reports/render.py", line 38, in require_reportlab
+    raise ReportError(f"PDF disabled: ReportLab {APPROVED_REPORTLAB} required (installed {installed})")
+render.ReportError: PDF disabled: ReportLab 5.1.3 required (installed 4.4.9)
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.682s
+
+FAILED (errors=1)
+make: *** [Makefile:25: p07] Error 1

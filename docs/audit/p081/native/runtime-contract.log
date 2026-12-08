@@ -1,0 +1,5 @@
+FAIL: reportlab: version mismatch
+numpy: installed=2.3.5, required=2.3.5
+scipy: installed=1.17.0, required=1.17.0
+reportlab: installed=4.4.9, required=5.1.3
+pypdf: installed=5.9.0, required=5.9.0

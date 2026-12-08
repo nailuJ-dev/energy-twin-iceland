@@ -1,0 +1,68 @@
+{
+  "stage": "p0.6",
+  "measurement": "Python report worker in-process; NOT the API/SQLite/browser path",
+  "input_kind": "synthetic_from_real_P0.5_solver",
+  "hours": 168,
+  "source_count": 2,
+  "repetitions": 3,
+  "warmups": 1,
+  "concurrency": 1,
+  "currency": "ISK",
+  "python": "3.13.5",
+  "scipy": "1.17.0",
+  "reportlab": "4.4.9",
+  "OS": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "CPU": "not reported",
+  "report_bundle_sha256": "b7d8594a8e49304574c6ec3d3c5d55065c50cfbbfe4eacde260fd2555b2c2ed1",
+  "results": {
+    "html": {
+      "ms": [
+        4.714,
+        4.358,
+        4.51
+      ],
+      "median_ms": 4.51,
+      "min_ms": 4.358,
+      "max_ms": 4.714,
+      "output_bytes": 16786,
+      "output_sha256": "db9767f2d2304e7622563fdd87e5fbabd6ae8332b8218d9a9166f4bf09bcce04"
+    },
+    "pdf": {
+      "ms": [
+        23.227,
+        24.129,
+        26.969
+      ],
+      "median_ms": 24.129,
+      "min_ms": 23.227,
+      "max_ms": 26.969,
+      "output_bytes": 50405,
+      "output_sha256": "31ea7e7a431f0534b9b448459926dae1688146fd6f947e3b4275591b680b39b7"
+    },
+    "csv": {
+      "ms": [
+        4.298,
+        4.701,
+        5.558
+      ],
+      "median_ms": 4.701,
+      "min_ms": 4.298,
+      "max_ms": 5.558,
+      "output_bytes": 18350,
+      "output_sha256": "9aa92f60c945ef2657e6598fefc3510d881d1cc19c59a817f79e1355c39fe2a4"
+    },
+    "manifest": {
+      "ms": [
+        3.444,
+        3.334,
+        3.986
+      ],
+      "median_ms": 3.444,
+      "min_ms": 3.334,
+      "max_ms": 3.986,
+      "output_bytes": 1313,
+      "output_sha256": "f0fb9b140f48f8be70af23c9308433f5574bac5db9df1033a763534878875f6d"
+    }
+  },
+  "warning": "Small n, no p95/p99. Solver creation, dependency install, HTTP, database, PDF visual inspection and browser excluded."
+}

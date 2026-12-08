@@ -1,0 +1,21 @@
+./scripts/check_p08.sh
+Qualification evidence: /mnt/data/p082-native-evidence
+foundation-structure: PASS
+foundation-tests: PASS
+sqlite-tests: PASS
+science-tests: PASS
+report-tests: FAIL
+web-unit: PASS
+python-dependency-consistency: FAIL
+runtime-contract: FAIL
+rust-format: BLOCKED
+rust-clippy: BLOCKED
+rust-tests: BLOCKED
+rust-audit: BLOCKED
+python-audit: BLOCKED
+npm-install: BLOCKED
+npm-audit: BLOCKED
+web-build: BLOCKED
+rust-build: BLOCKED
+application-smoke: BLOCKED
+make: *** [Makefile:27: p08] Error 1

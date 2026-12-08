@@ -1,0 +1,23 @@
+{
+  "scope": "in-process Python thermal compute; excludes worker spawn/serialization, HTTP, DB, UI and optimisation",
+  "date_utc": "2026-11-18T17:28:12.423447+00:00",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "hours": 8760,
+  "sources": 2,
+  "warmup": 1,
+  "repetitions": 7,
+  "milliseconds": [
+    38.574,
+    85.1382,
+    41.1065,
+    42.3173,
+    36.4118,
+    37.0036,
+    35.7448
+  ],
+  "median_ms": 38.574,
+  "min_ms": 35.7448,
+  "max_ms": 85.1382,
+  "balance_residual_mwhth": 0.0
+}

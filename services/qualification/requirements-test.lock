@@ -1,0 +1,2 @@
+# Qualification-only OpenAPI YAML parser.
+pyyaml==6.0.3

@@ -1,0 +1,8 @@
+{
+  "scope": "real isolated Python worker subprocess with Linux resource limits; no Rust/HTTP",
+  "hours": 8784,
+  "elapsed_seconds": 1.8872647350000307,
+  "output_bytes": 2878374,
+  "status": "optimal",
+  "max_abs_balance_residual_mwhth": 2.220446049250313e-16
+}

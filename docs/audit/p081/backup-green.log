@@ -1,0 +1,16 @@
+test_existing_destination_never_overwritten (test_p08_backup.RecoveryTests.test_existing_destination_never_overwritten) ... ok
+test_hash_deadline_fails (test_p08_backup.RecoveryTests.test_hash_deadline_fails) ... ok
+test_logical_recovery_detects_equal_count_changed_content (test_p08_backup.RecoveryTests.test_logical_recovery_detects_equal_count_changed_content) ... ok
+test_rejects_corrupt_source (test_p08_backup.RecoveryTests.test_rejects_corrupt_source) ... ok
+test_rejects_manifest_path_traversal (test_p08_backup.RecoveryTests.test_rejects_manifest_path_traversal) ... ok
+test_rejects_non_energytwin_database (test_p08_backup.RecoveryTests.test_rejects_non_energytwin_database) ... ok
+test_rejects_symlink_source (test_p08_backup.RecoveryTests.test_rejects_symlink_source) ... ok
+test_rejects_tables_with_incompatible_schema (test_p08_backup.RecoveryTests.test_rejects_tables_with_incompatible_schema) ... ok
+test_rejects_unexpected_wal (test_p08_backup.RecoveryTests.test_rejects_unexpected_wal) ... ok
+test_restore_refuses_tampering_and_cleans_partial (test_p08_backup.RecoveryTests.test_restore_refuses_tampering_and_cleans_partial) ... ok
+test_wal_snapshot_committed_only_and_reopen (test_p08_backup.RecoveryTests.test_wal_snapshot_committed_only_and_reopen) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.188s
+
+OK

@@ -1,0 +1,24 @@
+{
+  "horizon_hours": 24,
+  "model": "two_sources_no_storage_two_strict_highs_lp_solves",
+  "repeat_count": 5,
+  "warmup": 1,
+  "times_ms": [
+    9.661,
+    7.896,
+    7.274,
+    7.486,
+    6.751
+  ],
+  "median_ms": 7.486,
+  "min_ms": 6.751,
+  "max_ms": 9.661,
+  "method": "python_scenarios_compute_only_no_rust_sqlite_http_ui",
+  "cpu_model": "not reported",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cpu_count": 5,
+  "dataset": "deterministic_synthetic_no_field_calibration"
+}

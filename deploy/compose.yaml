@@ -1,0 +1,27 @@
+# Linux Docker Engine only. Host networking preserves the application's explicit
+# loopback bind; no port publishing. Do not use on a remote/shared host.
+services:
+  energytwin:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    network_mode: host
+    user: "${ETW_UID:?set ETW_UID}:${ETW_GID:?set ETW_GID}"
+    environment:
+      ENERGYTWIN_HOST: 127.0.0.1
+      ENERGYTWIN_PORT: '8080'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777
+    volumes:
+      - type: bind
+        source: ${ETW_DATA_DIR:?set ETW_DATA_DIR to an existing private local directory}
+        target: /app/data
+        bind:
+          create_host_path: false
+    mem_limit: 4g
+    cpus: 2.0
+    pids_limit: 128
+    restart: 'no'

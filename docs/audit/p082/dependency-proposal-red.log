@@ -1,0 +1,21 @@
+test_dependency_proposal (unittest.loader._FailedTest.test_dependency_proposal) ... ERROR
+
+======================================================================
+ERROR: test_dependency_proposal (unittest.loader._FailedTest.test_dependency_proposal)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dependency_proposal
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/p082-work/energy-twin-iceland/tests/foundation/test_dependency_proposal.py", line 8, in <module>
+    from dependency_proposal import candidate_lock
+ModuleNotFoundError: No module named 'dependency_proposal'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -1,0 +1,45 @@
+test_negative_generation (test_p08_evidence.EvidenceTests.test_negative_generation) ... FAIL
+test_negative_shortfall_even_when_totals_agree (test_p08_evidence.EvidenceTests.test_negative_shortfall_even_when_totals_agree) ... FAIL
+test_negative_soc (test_p08_evidence.EvidenceTests.test_negative_soc) ... FAIL
+test_self_consistent_but_impossible_served_heat (test_p08_evidence.EvidenceTests.test_self_consistent_but_impossible_served_heat) ... FAIL
+
+======================================================================
+FAIL: test_negative_generation (test_p08_evidence.EvidenceTests.test_negative_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/p08-work/energy-twin-iceland/services/reports/tests/test_p08_evidence.py", line 18, in test_negative_generation
+    with self.assertRaises(render.ReportError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReportError not raised
+
+======================================================================
+FAIL: test_negative_shortfall_even_when_totals_agree (test_p08_evidence.EvidenceTests.test_negative_shortfall_even_when_totals_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/p08-work/energy-twin-iceland/services/reports/tests/test_p08_evidence.py", line 32, in test_negative_shortfall_even_when_totals_agree
+    with self.assertRaises(render.ReportError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReportError not raised
+
+======================================================================
+FAIL: test_negative_soc (test_p08_evidence.EvidenceTests.test_negative_soc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/p08-work/energy-twin-iceland/services/reports/tests/test_p08_evidence.py", line 24, in test_negative_soc
+    with self.assertRaises(render.ReportError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReportError not raised
+
+======================================================================
+FAIL: test_self_consistent_but_impossible_served_heat (test_p08_evidence.EvidenceTests.test_self_consistent_but_impossible_served_heat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/p08-work/energy-twin-iceland/services/reports/tests/test_p08_evidence.py", line 12, in test_self_consistent_but_impossible_served_heat
+    with self.assertRaises(render.ReportError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReportError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+FAILED (failures=4)

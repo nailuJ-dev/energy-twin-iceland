@@ -1,0 +1,6 @@
+# Tested with CPython 3.13; use a dedicated local virtualenv for P0.4.
+# Pinned versions, not a hash-locked cross-platform dependency graph.
+numpy==2.3.5
+scipy==1.17.0
+# P0.6 offline PDF renderer, same local Python environment.
+reportlab==5.1.3

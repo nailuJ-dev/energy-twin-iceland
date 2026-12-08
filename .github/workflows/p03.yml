@@ -1,0 +1,30 @@
+name: P0.3 thermal simulation checks
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  numerical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: {persist-credentials: false}
+      - run: python3 scripts/check_foundation.py
+      - run: python3 -m unittest discover -s tests/foundation -v
+      - run: python3 -m unittest discover -s tests/integration -v
+      - run: python3 -m unittest discover -s services/solver/tests -v
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: {persist-credentials: false}
+      - run: cargo fmt --manifest-path services/api/Cargo.toml --all -- --check
+      - run: cargo clippy --manifest-path services/api/Cargo.toml --all-targets -- -D warnings
+      - run: cargo test --manifest-path services/api/Cargo.toml --all-targets
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: {persist-credentials: false}
+      - run: node --test apps/web/tests/*.test.js
+      - run: npm install --prefix apps/web --ignore-scripts --no-audit --no-fund
+      - run: npm run build --prefix apps/web

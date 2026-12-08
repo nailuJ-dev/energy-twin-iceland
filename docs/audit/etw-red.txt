@@ -1,0 +1,75 @@
+test_added_storage_cannot_import_free_initial_energy (test_hardening.Hardening.test_added_storage_cannot_import_free_initial_energy) ... FAIL
+test_diagnostic_unserved_cannot_exceed_demand (test_hardening.Hardening.test_diagnostic_unserved_cannot_exceed_demand) ... FAIL
+test_empty_storage_is_invalid (test_hardening.Hardening.test_empty_storage_is_invalid) ... FAIL
+test_explicit_null_optional_window_matches_omitted (test_hardening.Hardening.test_explicit_null_optional_window_matches_omitted) ... ERROR
+test_large_storage_cannot_mask_heat_balance_error (test_hardening.Hardening.test_large_storage_cannot_mask_heat_balance_error) ... FAIL
+test_non_object_source_is_invalid (test_hardening.Hardening.test_non_object_source_is_invalid) ... ERROR
+
+======================================================================
+ERROR: test_explicit_null_optional_window_matches_omitted (test_hardening.Hardening.test_explicit_null_optional_window_matches_omitted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/audit-work/energy-twin-iceland/services/solver/tests/test_hardening.py", line 14, in test_explicit_null_optional_window_matches_omitted
+    _, changed,_=changed_inputs(data)
+                 ~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/data/audit-work/energy-twin-iceland/services/solver/scenarios.py", line 91, in changed_inputs
+    start, end = window(variant,len(hours))
+                 ~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/audit-work/energy-twin-iceland/services/solver/scenarios.py", line 40, in window
+    start = integer(variant.get('start_hour', 0), 'start_hour', 0, hours - 1)
+  File "/mnt/data/audit-work/energy-twin-iceland/services/solver/scenarios.py", line 30, in integer
+    raise InputError(f'{field} outside permitted integer bounds')
+thermal.InputError: start_hour outside permitted integer bounds
+
+======================================================================
+ERROR: test_non_object_source_is_invalid (test_hardening.Hardening.test_non_object_source_is_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/audit-work/energy-twin-iceland/services/solver/tests/test_hardening.py", line 40, in test_non_object_source_is_invalid
+    with self.assertRaises(InputError): simulate(a)
+                                        ~~~~~~~~^^^
+  File "/mnt/data/audit-work/energy-twin-iceland/services/solver/thermal.py", line 33, in compute
+    sid=s.get('id')
+        ^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+======================================================================
+FAIL: test_added_storage_cannot_import_free_initial_energy (test_hardening.Hardening.test_added_storage_cannot_import_free_initial_energy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/audit-work/energy-twin-iceland/services/solver/tests/test_hardening.py", line 19, in test_added_storage_cannot_import_free_initial_energy
+    with self.assertRaises(InputError): scenario(data)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: InputError not raised
+
+======================================================================
+FAIL: test_diagnostic_unserved_cannot_exceed_demand (test_hardening.Hardening.test_diagnostic_unserved_cannot_exceed_demand)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/audit-work/energy-twin-iceland/services/solver/tests/test_hardening.py", line 32, in test_diagnostic_unserved_cannot_exceed_demand
+    with self.assertRaises(SolveError): _checked_result(m,SimpleNamespace(status=0,x=x),True)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SolveError not raised
+
+======================================================================
+FAIL: test_empty_storage_is_invalid (test_hardening.Hardening.test_empty_storage_is_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/audit-work/energy-twin-iceland/services/solver/tests/test_hardening.py", line 36, in test_empty_storage_is_invalid
+    with self.assertRaises(InputError): simulate(a)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: InputError not raised
+
+======================================================================
+FAIL: test_large_storage_cannot_mask_heat_balance_error (test_hardening.Hardening.test_large_storage_cannot_mask_heat_balance_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/audit-work/energy-twin-iceland/services/solver/tests/test_hardening.py", line 26, in test_large_storage_cannot_mask_heat_balance_error
+    with self.assertRaises(SolveError): _checked_result(m,SimpleNamespace(status=0,x=x),False)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SolveError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.018s
+
+FAILED (failures=4, errors=2)
