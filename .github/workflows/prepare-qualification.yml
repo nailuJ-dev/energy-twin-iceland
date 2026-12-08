@@ -1,5 +1,14 @@
 name: P0.8.2 propose dependency locks (review required)
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/prepare-qualification.yml'
+      - 'services/api/Cargo.toml'
+      - 'apps/web/package.json'
+      - 'services/**/requirements*.lock'
+      - 'scripts/dependency_proposal.py'
 permissions:
   contents: read
 jobs:
