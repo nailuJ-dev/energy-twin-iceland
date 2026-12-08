@@ -1,0 +1,6 @@
+EnergyTwin Iceland — project notice
+
+The software source and project-authored documentation are distributed under Apache-2.0.
+The inclusion of an upstream dependency or a public dataset is not implied by this notice.
+At release, populate this file with the notices that actually apply to bundled third-party
+code and assets. No Icelandic public dataset is bundled in this Stage 2 package.
